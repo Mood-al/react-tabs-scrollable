@@ -1,388 +1,106 @@
-import w from "react";
-var de = { exports: {} }, G = {};
-/**
- * @license React
- * react-jsx-runtime.production.js
- *
- * Copyright (c) Meta Platforms, Inc. and affiliates.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
-var he;
-function Re() {
-  if (he)
-    return G;
-  he = 1;
-  var t = Symbol.for("react.transitional.element"), c = Symbol.for("react.fragment");
-  function o(u, s, m) {
-    var _ = null;
-    if (m !== void 0 && (_ = "" + m), s.key !== void 0 && (_ = "" + s.key), "key" in s) {
-      m = {};
-      for (var E in s)
-        E !== "key" && (m[E] = s[E]);
-    } else
-      m = s;
-    return s = m.ref, {
-      $$typeof: t,
-      type: u,
-      key: _,
-      ref: s !== void 0 ? s : null,
-      props: m
-    };
-  }
-  return G.Fragment = c, G.jsx = o, G.jsxs = o, G;
-}
-var J = {};
-/**
- * @license React
- * react-jsx-runtime.development.js
- *
- * Copyright (c) Meta Platforms, Inc. and affiliates.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
-var be;
-function ge() {
-  return be || (be = 1, process.env.NODE_ENV !== "production" && function() {
-    function t(e) {
-      if (e == null)
-        return null;
-      if (typeof e == "function")
-        return e.$$typeof === ue ? null : e.displayName || e.name || null;
-      if (typeof e == "string")
-        return e;
-      switch (e) {
-        case M:
-          return "Fragment";
-        case ne:
-          return "Profiler";
-        case re:
-          return "StrictMode";
-        case se:
-          return "Suspense";
-        case le:
-          return "SuspenseList";
-        case ie:
-          return "Activity";
-      }
-      if (typeof e == "object")
-        switch (typeof e.tag == "number" && console.error(
-          "Received an unexpected object in getComponentNameFromType(). This is likely a bug in React. Please file an issue."
-        ), e.$$typeof) {
-          case j:
-            return "Portal";
-          case ae:
-            return e.displayName || "Context";
-          case oe:
-            return (e._context.displayName || "Context") + ".Consumer";
-          case X:
-            var n = e.render;
-            return e = e.displayName, e || (e = n.displayName || n.name || "", e = e !== "" ? "ForwardRef(" + e + ")" : "ForwardRef"), e;
-          case ce:
-            return n = e.displayName || null, n !== null ? n : t(e.type) || "Memo";
-          case V:
-            n = e._payload, e = e._init;
-            try {
-              return t(e(n));
-            } catch {
-            }
-        }
-      return null;
-    }
-    function c(e) {
-      return "" + e;
-    }
-    function o(e) {
-      try {
-        c(e);
-        var n = !1;
-      } catch {
-        n = !0;
-      }
-      if (n) {
-        n = console;
-        var i = n.error, h = typeof Symbol == "function" && Symbol.toStringTag && e[Symbol.toStringTag] || e.constructor.name || "Object";
-        return i.call(
-          n,
-          "The provided key is an unsupported type %s. This value must be coerced to a string before using it here.",
-          h
-        ), c(e);
-      }
-    }
-    function u(e) {
-      if (e === M)
-        return "<>";
-      if (typeof e == "object" && e !== null && e.$$typeof === V)
-        return "<...>";
-      try {
-        var n = t(e);
-        return n ? "<" + n + ">" : "<...>";
-      } catch {
-        return "<...>";
-      }
-    }
-    function s() {
-      var e = U.A;
-      return e === null ? null : e.getOwner();
-    }
-    function m() {
-      return Error("react-stack-top-frame");
-    }
-    function _(e) {
-      if (H.call(e, "key")) {
-        var n = Object.getOwnPropertyDescriptor(e, "key").get;
-        if (n && n.isReactWarning)
-          return !1;
-      }
-      return e.key !== void 0;
-    }
-    function E(e, n) {
-      function i() {
-        K || (K = !0, console.error(
-          "%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)",
-          n
-        ));
-      }
-      i.isReactWarning = !0, Object.defineProperty(e, "key", {
-        get: i,
-        configurable: !0
-      });
-    }
-    function R() {
-      var e = t(this.type);
-      return O[e] || (O[e] = !0, console.error(
-        "Accessing element.ref was removed in React 19. ref is now a regular prop. It will be removed from the JSX Element type in a future release."
-      )), e = this.props.ref, e !== void 0 ? e : null;
-    }
-    function k(e, n, i, h, D, L) {
-      var b = i.ref;
-      return e = {
-        $$typeof: Y,
-        type: e,
-        key: n,
-        props: i,
-        _owner: h
-      }, (b !== void 0 ? b : null) !== null ? Object.defineProperty(e, "ref", {
-        enumerable: !1,
-        get: R
-      }) : Object.defineProperty(e, "ref", { enumerable: !1, value: null }), e._store = {}, Object.defineProperty(e._store, "validated", {
-        configurable: !1,
-        enumerable: !1,
-        writable: !0,
-        value: 0
-      }), Object.defineProperty(e, "_debugInfo", {
-        configurable: !1,
-        enumerable: !1,
-        writable: !0,
-        value: null
-      }), Object.defineProperty(e, "_debugStack", {
-        configurable: !1,
-        enumerable: !1,
-        writable: !0,
-        value: D
-      }), Object.defineProperty(e, "_debugTask", {
-        configurable: !1,
-        enumerable: !1,
-        writable: !0,
-        value: L
-      }), Object.freeze && (Object.freeze(e.props), Object.freeze(e)), e;
-    }
-    function x(e, n, i, h, D, L) {
-      var b = n.children;
-      if (b !== void 0)
-        if (h)
-          if (fe(b)) {
-            for (h = 0; h < b.length; h++)
-              N(b[h]);
-            Object.freeze && Object.freeze(b);
-          } else
-            console.error(
-              "React.jsx: Static children should always be an array. You are likely explicitly calling React.jsxs or React.jsxDEV. Use the Babel transform instead."
-            );
-        else
-          N(b);
-      if (H.call(n, "key")) {
-        b = t(e);
-        var S = Object.keys(n).filter(function(Q) {
-          return Q !== "key";
-        });
-        h = 0 < S.length ? "{key: someKey, " + S.join(": ..., ") + ": ...}" : "{key: someKey}", Z[b + h] || (S = 0 < S.length ? "{" + S.join(": ..., ") + ": ...}" : "{}", console.error(
-          `A props object containing a "key" prop is being spread into JSX:
-  let props = %s;
-  <%s {...props} />
-React keys must be passed directly to JSX without using spread:
-  let props = %s;
-  <%s key={someKey} {...props} />`,
-          h,
-          b,
-          S,
-          b
-        ), Z[b + h] = !0);
-      }
-      if (b = null, i !== void 0 && (o(i), b = "" + i), _(n) && (o(n.key), b = "" + n.key), "key" in n) {
-        i = {};
-        for (var q in n)
-          q !== "key" && (i[q] = n[q]);
-      } else
-        i = n;
-      return b && E(
-        i,
-        typeof e == "function" ? e.displayName || e.name || "Unknown" : e
-      ), k(
-        e,
-        b,
-        i,
-        s(),
-        D,
-        L
-      );
-    }
-    function N(e) {
-      A(e) ? e._store && (e._store.validated = 1) : typeof e == "object" && e !== null && e.$$typeof === V && (e._payload.status === "fulfilled" ? A(e._payload.value) && e._payload.value._store && (e._payload.value._store.validated = 1) : e._store && (e._store.validated = 1));
-    }
-    function A(e) {
-      return typeof e == "object" && e !== null && e.$$typeof === Y;
-    }
-    var g = w, Y = Symbol.for("react.transitional.element"), j = Symbol.for("react.portal"), M = Symbol.for("react.fragment"), re = Symbol.for("react.strict_mode"), ne = Symbol.for("react.profiler"), oe = Symbol.for("react.consumer"), ae = Symbol.for("react.context"), X = Symbol.for("react.forward_ref"), se = Symbol.for("react.suspense"), le = Symbol.for("react.suspense_list"), ce = Symbol.for("react.memo"), V = Symbol.for("react.lazy"), ie = Symbol.for("react.activity"), ue = Symbol.for("react.client.reference"), U = g.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, H = Object.prototype.hasOwnProperty, fe = Array.isArray, z = console.createTask ? console.createTask : function() {
-      return null;
-    };
-    g = {
-      react_stack_bottom_frame: function(e) {
-        return e();
-      }
-    };
-    var K, O = {}, v = g.react_stack_bottom_frame.bind(
-      g,
-      m
-    )(), P = z(u(m)), Z = {};
-    J.Fragment = M, J.jsx = function(e, n, i) {
-      var h = 1e4 > U.recentlyCreatedOwnerStacks++;
-      return x(
-        e,
-        n,
-        i,
-        !1,
-        h ? Error("react-stack-top-frame") : v,
-        h ? z(u(e)) : P
-      );
-    }, J.jsxs = function(e, n, i) {
-      var h = 1e4 > U.recentlyCreatedOwnerStacks++;
-      return x(
-        e,
-        n,
-        i,
-        !0,
-        h ? Error("react-stack-top-frame") : v,
-        h ? z(u(e)) : P
-      );
-    };
-  }()), J;
-}
-process.env.NODE_ENV === "production" ? de.exports = Re() : de.exports = ge();
-var p = de.exports;
-function Se(t) {
+import { jsx as b, jsxs as Q, Fragment as Ft } from "react/jsx-runtime";
+import o from "react";
+function $t(t) {
   return (1 + Math.sin(Math.PI * t - Math.PI / 2)) / 2;
 }
-function ye(t, c, o, u = {}, s = () => {
+function Ot(t, l, i, f = {}, u = () => {
 }) {
   const {
-    ease: m = Se,
-    duration: _ = 300
+    ease: v = $t,
+    duration: d = 300
     // standard
-  } = u;
-  let E = null;
-  const R = c[t];
-  let k = !1;
-  const x = () => {
-    k = !0;
-  }, N = (A) => {
-    if (k) {
-      s(new Error("Animation cancelled"));
+  } = f;
+  let _ = null;
+  const g = l[t];
+  let S = !1, w = null;
+  const B = () => {
+    S = !0, w !== null && (cancelAnimationFrame(w), w = null);
+  }, F = ($) => {
+    if (S) {
+      u(new Error("Animation cancelled"));
       return;
     }
-    E === null && (E = A);
-    const g = Math.min(1, (A - E) / _);
-    if (c[t] = m(g) * (o - R) + R, g >= 1) {
-      requestAnimationFrame(() => {
-        s(null);
+    _ === null && (_ = $);
+    const C = Math.min(1, ($ - _) / d);
+    if (l[t] = v(C) * (i - g) + g, C >= 1) {
+      w = requestAnimationFrame(() => {
+        w = null, S || u(null);
       });
       return;
     }
-    requestAnimationFrame(N);
+    w = requestAnimationFrame(F);
   };
-  return R === o ? (s(new Error("Element already at target position")), x) : (requestAnimationFrame(N), x);
+  return g === i ? (u(new Error("Element already at target position")), B) : (w = requestAnimationFrame(F), B);
 }
-const ve = (t, c = 166) => {
-  let o;
-  const u = (...s) => {
-    const m = () => {
-      t.apply(void 0, s);
+const it = (t, l = 166) => {
+  let i;
+  const f = (...u) => {
+    const v = () => {
+      t.apply(void 0, u);
     };
-    clearTimeout(o), o = setTimeout(m, c);
+    clearTimeout(i), i = setTimeout(v, l);
   };
-  return u.clear = () => {
-    clearTimeout(o);
-  }, u;
+  return f.clear = () => {
+    clearTimeout(i);
+  }, f;
 };
-var xe = !!(typeof window < "u" && window.document && window.document.createElement), B;
-function Ne() {
-  if (B)
-    return B;
-  if (!xe || !window.document.body)
+var Vt = !!(typeof window < "u" && window.document && window.document.createElement), M;
+function ft() {
+  if (M)
+    return M;
+  if (!Vt || !window.document.body)
     return "indeterminate";
   var t = window.document.createElement("div");
-  return t.appendChild(document.createTextNode("ABCD")), t.dir = "rtl", t.style.fontSize = "14px", t.style.width = "4px", t.style.height = "1px", t.style.position = "absolute", t.style.top = "-1000px", t.style.overflow = "scroll", document.body.appendChild(t), B = "reverse", t.scrollLeft > 0 ? B = "default" : (t.scrollLeft = 2, t.scrollLeft < 2 && (B = "negative")), document.body.removeChild(t), B;
+  return t.appendChild(document.createTextNode("ABCD")), t.dir = "rtl", t.style.fontSize = "14px", t.style.width = "4px", t.style.height = "1px", t.style.position = "absolute", t.style.top = "-1000px", t.style.overflow = "scroll", document.body.appendChild(t), M = "reverse", t.scrollLeft > 0 ? M = "default" : (t.scrollLeft = 2, t.scrollLeft < 2 && (M = "negative")), document.body.removeChild(t), M;
 }
-function ke(t, c) {
-  var o = t.scrollLeft;
-  if (c !== "rtl")
-    return o;
-  var u = Ne();
-  if (u === "indeterminate")
+function zt(t, l) {
+  var i = t.scrollLeft;
+  if (l !== "rtl")
+    return i;
+  var f = ft();
+  if (f === "indeterminate")
     return Number.NaN;
-  switch (u) {
+  switch (f) {
     case "negative":
-      return t.scrollWidth - t.clientWidth + o;
+      return t.scrollWidth - t.clientWidth + i;
     case "reverse":
-      return t.scrollWidth - t.clientWidth - o;
+      return t.scrollWidth - t.clientWidth - i;
   }
-  return o;
+  return i;
 }
-function Ae(t) {
+function Pt(t) {
   return t && t.ownerDocument || document;
 }
-const pe = w.forwardRef(
+const at = o.forwardRef(
   ({
     hideNavBtnsOnMobile: t,
-    disabled: c,
-    onClick: o = () => null,
-    children: u,
-    navBtnStyle: s,
-    className: m = "",
-    navBtnContainerClassName: _,
-    navBtnAs: E = "button"
-  }, R) => {
-    const k = `rts___nav___btn___container ${t ? "display___md___none" : ""} ${_}`.trim(), x = E, N = {
-      disabled: c,
-      type: "button"
-    };
-    return /* @__PURE__ */ p.jsx("div", { className: k, children: /* @__PURE__ */ p.jsx(
-      x,
+    disabled: l,
+    onClick: i = () => null,
+    children: f,
+    navBtnStyle: u,
+    className: v = "",
+    navBtnContainerClassName: d,
+    navBtnAs: _ = "button"
+  }, g) => {
+    const S = `rts___nav___btn___container ${t ? "display___md___none" : ""} ${d}`.trim();
+    return /* @__PURE__ */ b("div", { className: S, children: /* @__PURE__ */ b(
+      _,
       {
-        ...E === "button" ? N : {},
-        className: `rts___btn rts___nav___btn ${m}`,
-        onClick: o,
-        style: s,
+        ..._ === "button" ? {
+          disabled: l,
+          type: "button"
+        } : {},
+        className: `rts___btn rts___nav___btn ${v}`,
+        onClick: i,
+        style: u,
         dir: "ltr",
         "aria-hidden": "true",
-        ref: R,
-        children: u
+        ref: g,
+        children: f
       }
     ) });
   }
-), Ce = () => /* @__PURE__ */ p.jsxs(
+), jt = () => /* @__PURE__ */ Q(
   "svg",
   {
     xmlns: "http://www.w3.org/2000/svg",
@@ -395,11 +113,11 @@ const pe = w.forwardRef(
     strokeLinejoin: "round",
     className: "feather feather-arrow-left rts___svg___icon",
     children: [
-      /* @__PURE__ */ p.jsx("line", { x1: "19", y1: "12", x2: "5", y2: "12" }),
-      /* @__PURE__ */ p.jsx("polyline", { points: "12 19 5 12 12 5" })
+      /* @__PURE__ */ b("line", { x1: "19", y1: "12", x2: "5", y2: "12" }),
+      /* @__PURE__ */ b("polyline", { points: "12 19 5 12 12 5" })
     ]
   }
-), je = () => /* @__PURE__ */ p.jsxs(
+), qt = () => /* @__PURE__ */ Q(
   "svg",
   {
     xmlns: "http://www.w3.org/2000/svg",
@@ -412,338 +130,393 @@ const pe = w.forwardRef(
     strokeLinejoin: "round",
     className: "feather feather-arrow-right rts___svg___icon",
     children: [
-      /* @__PURE__ */ p.jsx("line", { x1: "5", y1: "12", x2: "19", y2: "12" }),
-      /* @__PURE__ */ p.jsx("polyline", { points: "12 5 19 12 12 19" })
+      /* @__PURE__ */ b("line", { x1: "5", y1: "12", x2: "19", y2: "12" }),
+      /* @__PURE__ */ b("polyline", { points: "12 5 19 12 12 19" })
     ]
   }
-), we = (t, c) => t === c ? t.firstChild : c && c.nextElementSibling ? c.nextElementSibling : t.firstChild, Ee = (t, c) => t === c ? t.lastChild : c && c.previousElementSibling ? c.previousElementSibling : t.lastChild, te = (t, c, o) => {
-  let u = !1, s = o(t, c);
-  for (; s; ) {
-    if (s === t.firstChild) {
-      if (u)
+), ut = (t, l) => t === l ? t.firstChild : l && l.nextElementSibling ? l.nextElementSibling : t.firstChild, dt = (t, l) => t === l ? t.lastChild : l && l.previousElementSibling ? l.previousElementSibling : t.lastChild, j = (t, l, i) => {
+  let f = !1, u = i(t, l);
+  for (; u; ) {
+    if (u === t.firstChild) {
+      if (f)
         return;
-      u = !0;
+      f = !0;
     }
-    const m = s.disabled || s.getAttribute("aria-disabled") === "true";
-    if (!s.hasAttribute("tabindex") || m)
-      s = o(t, s);
+    const v = u.disabled || u.getAttribute("aria-disabled") === "true";
+    if (!u.hasAttribute("tabindex") || v)
+      u = i(t, u);
     else {
-      s.focus();
+      u.focus();
       return;
     }
   }
-}, C = "left", F = "right", I = "scrollLeft", Le = (t) => {
+}, q = "left", K = "right", y = "scrollLeft", Yt = (t) => {
   const {
-    children: c,
-    activeTab: o,
-    animationDuration: u = 300,
-    navBtnCLickAnimationDuration: s = 300,
-    selectedAnimationDuration: m = 300,
-    isRTL: _ = !1,
-    didReachEnd: E = () => null,
-    didReachStart: R = () => null,
-    onTabClick: k = () => null,
-    hideNavBtnsOnMobile: x = !0,
-    hideNavBtns: N = !1,
-    tabsScrollAmount: A = 3,
-    tabsContainerRef: g = null,
-    tabRef: Y = null,
-    mode: j = "",
-    tabsContainerStyle: M = {},
-    navBtnStyle: re = {},
-    tabsUpperContainerStyle: ne = {},
-    leftNavBtnClassName: oe = "",
-    rightNavBtnClassName: ae = "",
+    children: l,
+    activeTab: i,
+    animationDuration: f = 300,
+    navBtnCLickAnimationDuration: u = 300,
+    selectedAnimationDuration: v = 300,
+    isRTL: d = !1,
+    didReachEnd: _ = () => null,
+    didReachStart: g = () => null,
+    onTabClick: S = () => null,
+    hideNavBtnsOnMobile: w = !0,
+    hideNavBtns: B = !1,
+    tabsScrollAmount: F = 3,
+    tabsContainerRef: $ = null,
+    tabRef: C = null,
+    mode: P = "",
+    tabsContainerStyle: ht = {},
+    navBtnStyle: mt = {},
+    tabsUpperContainerStyle: bt = {},
+    leftNavBtnClassName: vt = "",
+    rightNavBtnClassName: pt = "",
     navBtnClassName: X = "",
-    navBtnContainerClassName: se = "",
-    tabsUpperContainerClassName: le = "",
-    tabsContainerClassName: ce = "",
-    leftNavBtnRef: V = null,
-    rightNavBtnRef: ie = null,
-    showTabsScroll: ue = !1,
-    navBtnAs: U = "button",
-    action: H,
-    rightBtnIcon: fe = /* @__PURE__ */ p.jsx(je, {}),
-    leftBtnIcon: z = /* @__PURE__ */ p.jsx(Ce, {}),
-    getTabsBoundingClientRects: K = () => null
-  } = t, O = w.useRef([]), v = w.useRef(null), [P, Z] = w.useState({
+    navBtnContainerClassName: _t = "",
+    tabsUpperContainerClassName: wt = "",
+    tabsContainerClassName: gt = "",
+    leftNavBtnRef: St = null,
+    rightNavBtnRef: Nt = null,
+    showTabsScroll: yt = !1,
+    navBtnAs: Ct = "button",
+    action: Rt,
+    rightBtnIcon: Bt = /* @__PURE__ */ b(qt, {}),
+    leftBtnIcon: Wt = /* @__PURE__ */ b(jt, {}),
+    getTabsBoundingClientRects: xt = () => null
+  } = t, U = t.selectedAnimationDuration !== void 0 ? Number(t.selectedAnimationDuration) : Number(f), Z = t.navBtnCLickAnimationDuration !== void 0 ? Number(t.navBtnCLickAnimationDuration) : Number(f), W = o.useRef([]), a = o.useRef(null), x = o.useRef(null), O = o.useRef(!1), p = o.useRef(i);
+  p.current = i;
+  const tt = o.useRef(!0), et = o.useRef(d), V = o.useRef(0), [L, Lt] = o.useState({
     start: !1,
     end: !1
-  }), e = (a = o) => {
-    var T;
-    const r = v == null ? void 0 : v.current, d = (T = O.current) == null ? void 0 : T[a];
-    let l, f;
-    if (!o && o !== 0) {
-      console.error("react-tabs-scrollable : You have to add activeTab prop");
+  }), T = o.useCallback(() => {
+    x.current && (x.current(), x.current = null), O.current = !1;
+  }, []), A = (e = p.current) => {
+    var h;
+    const n = a == null ? void 0 : a.current, r = (h = W.current) == null ? void 0 : h[e];
+    let s, c;
+    if (e == null)
+      return console.error("react-tabs-scrollable : You have to add activeTab prop"), {};
+    if (n) {
+      const m = n.getBoundingClientRect();
+      s = {
+        top: m.top,
+        right: m.right,
+        bottom: m.bottom,
+        left: m.left,
+        width: m.width,
+        height: m.height,
+        x: m.x,
+        y: m.y,
+        scrollLeft: n.scrollLeft,
+        clientWidth: n == null ? void 0 : n.clientWidth,
+        scrollWidth: n == null ? void 0 : n.scrollWidth
+      }, c = r == null ? void 0 : r.getBoundingClientRect();
+    }
+    return xt({ tabsContainerRects: s, tabRects: c }), { tabsContainerRects: s, tabRects: c };
+  }, Tt = (e) => {
+    const n = a.current;
+    if (!n || !Number.isFinite(e))
+      return 0;
+    const r = Math.max(0, n.scrollWidth - n.clientWidth);
+    return d && ft() === "negative" ? Math.max(-r, Math.min(0, e)) : Math.max(0, Math.min(r, e));
+  }, k = (e = a) => {
+    if (!e.current)
+      return;
+    const n = d ? zt(
+      e.current,
+      d ? "rtl" : "ltr"
+    ) : e.current.scrollLeft, r = e.current.scrollWidth, s = e.current.clientWidth, c = Math.floor(n) > 1, h = Math.ceil(n) < r - s - 1, m = d ? h : c, E = d ? c : h;
+    Lt((I) => I.start === m && I.end === E ? I : {
+      start: m,
+      end: E
+    }), g(!c), _(!h);
+  }, R = (e, n = 300, r = !0) => {
+    const s = a.current;
+    if (!s)
+      return;
+    const c = Tt(e);
+    T();
+    const h = s[y];
+    if (!r || n <= 0 || Math.abs(h - c) < 1) {
+      s[y] = c, k(a);
       return;
     }
-    if (r) {
-      const y = r.getBoundingClientRect();
-      l = {
-        top: y.top,
-        right: y.right,
-        bottom: y.bottom,
-        left: y.left,
-        width: y.width,
-        height: y.height,
-        x: y.x,
-        y: y.y,
-        scrollLeft: r.scrollLeft,
-        clientWidth: r == null ? void 0 : r.clientWidth,
-        scrollWidth: r == null ? void 0 : r.scrollWidth
-      }, f = d == null ? void 0 : d.getBoundingClientRect();
-    }
-    return K({ tabsContainerRects: l, tabRects: f }), { tabsContainerRects: l, tabRects: f };
-  }, n = (a = o, r = !0, d) => {
-    if (!v.current)
+    O.current = !0;
+    const m = Ot(
+      y,
+      s,
+      c,
+      { duration: n },
+      () => {
+        x.current === m && (x.current = null), O.current = !1, k(a);
+      }
+    );
+    O.current && (x.current = m);
+  }, H = (e = p.current, n = !0, r) => {
+    const s = a.current;
+    if (!s)
       return;
-    const { tabsContainerRects: l, tabRects: f } = e(a), T = l.clientWidth / 2 - (f == null ? void 0 : f.width) / 2;
-    if (!l || !f)
+    const { tabsContainerRects: c, tabRects: h } = A(e);
+    if (!c || !h)
       return;
-    const y = j === "scrollSelectedToCenter" || j === "scrollSelectedToCenterFromView" ? l.clientWidth / 2 - (f == null ? void 0 : f.width) / 2 : 0, Te = j === "scrollSelectedToEnd" ? l.clientWidth - (f == null ? void 0 : f.width) : 0, ee = y || Te;
-    if (f[C] < l[C]) {
-      const W = l[I] + (f[C] - l[C]) - ee;
-      i(
-        W,
-        u || m,
-        r
-      );
-    } else if (f[F] > l[F]) {
-      const W = l[I] + (f[F] - l[F]) + ee;
-      i(
-        W,
-        m || u,
-        r
-      );
+    const m = s.offsetWidth || c.clientWidth, E = m > 0 && c.width > 0 ? c.width / m : 1, I = h.width / E, st = (h[q] - c[q]) / E, It = (h[K] - c[K]) / E, ot = c.clientWidth / 2 - I / 2, Mt = c.clientWidth - I, lt = P === "scrollSelectedToCenter" || P === "scrollSelectedToCenterFromView" ? ot : P === "scrollSelectedToEnd" ? Mt : 0;
+    if (P === "scrollSelectedToCenterFromView" && r) {
+      r = !1;
+      const z = c[y] + st - ot;
+      R(z, U, n);
+    } else if (h[q] < c[q]) {
+      const z = c[y] + st - lt;
+      R(z, U, n);
+    } else if (h[K] > c[K]) {
+      const z = c[y] + It + lt;
+      R(z, U, n);
     }
-    if (T > f[C] && d && j === "scrollSelectedToCenterFromView") {
-      d = !1;
-      const W = l[I] + (f[C] - l[C]) - ee;
-      i(
-        W,
-        u || m,
-        r
-      );
-    } else if (T < f[C] && d && j === "scrollSelectedToCenterFromView") {
-      d = !1;
-      const W = l[I] + (f[F] - l[F]) + ee;
-      i(
-        W,
-        m || u,
-        r
-      );
-    }
-  }, i = (a, r = 300, d = !0) => {
-    d ? ye(I, v.current, a, {
-      duration: r
-    }) : v.current.scrollLeft = a;
-  }, h = (a = v) => {
-    if (!a.current)
-      return;
-    const r = _ ? ke(
-      a.current,
-      _ ? "rtl" : "ltr"
-    ) : a.current.scrollLeft, d = a.current.scrollWidth, l = a.current.clientWidth, f = Math.floor(r) > 1, T = Math.ceil(r) < d - l - 1;
-    Z({
-      start: _ ? T : f,
-      end: _ ? f : T
-    }), R(!f), E(!T);
+  }, N = o.useRef({
+    getTabsRects: A,
+    updateNavBtnsState: k,
+    scrollSelectedIntoView: H
+  });
+  N.current = {
+    getTabsRects: A,
+    updateNavBtnsState: k,
+    scrollSelectedIntoView: H
   };
-  w.useEffect(() => {
-    v.current && (v.current.scrollLeft = 0);
-    const a = ve(() => {
-      e(), h(v), n();
-    });
-    let r = null;
-    typeof ResizeObserver < "u" && (r = new ResizeObserver((l) => {
-      a();
-    }), r.observe(v.current));
-    const d = requestAnimationFrame(() => {
-      v.current && (h(v), n(o, !0, !0));
-    });
-    return () => {
-      r == null || r.disconnect(), cancelAnimationFrame(d);
-    };
-  }, [_]), w.useEffect(() => {
-    n(o, !0, !0);
-  }, [o, _]);
-  const D = w.useCallback(
-    (a, r) => {
-      k(a, r);
-    },
-    []
-  ), L = w.useMemo(
-    () => ve(() => {
-      h(v);
-    }),
-    [h]
-  );
-  w.useEffect(() => () => {
-    L.clear();
-  }, [L]);
-  const b = (a, r = A) => {
-    var l;
-    const { tabsContainerRects: d } = e();
-    i(
-      d[I] + ((l = O.current[o]) == null ? void 0 : l.clientWidth) * r,
-      u || s
-    );
-  }, S = (a, r = A) => {
-    var l;
-    const { tabsContainerRects: d } = e();
-    i(
-      d[I] - ((l = O.current[o]) == null ? void 0 : l.clientWidth) * r,
-      u || s
-    );
-  }, q = (a) => {
-    const r = v.current, d = Ae(r).activeElement;
-    if ((d == null ? void 0 : d.getAttribute("role")) !== "tab")
+  const At = !!(L.start || L.end);
+  o.useEffect(() => {
+    a.current && (V.current = a.current.clientWidth);
+  }, [At, B]), o.useEffect(() => {
+    const e = a.current;
+    if (!e)
       return;
-    let f = "ArrowLeft", T = "ArrowRight";
-    switch (_ && (f = "ArrowRight", T = "ArrowLeft"), a.key) {
-      case f:
-        a.preventDefault(), te(r, d, Ee);
+    V.current = e.clientWidth;
+    const n = it(() => {
+      const s = a.current;
+      if (!s)
+        return;
+      const c = s.clientWidth;
+      N.current.getTabsRects(p.current), N.current.updateNavBtnsState(a), Math.abs(c - V.current) > 20 && (V.current = c, O.current || N.current.scrollSelectedIntoView(
+        p.current,
+        !0,
+        !0
+      ));
+    }, 166);
+    let r = null;
+    return typeof ResizeObserver < "u" && (r = new ResizeObserver(() => {
+      n();
+    }), r.observe(e)), () => {
+      n.clear(), r && r.disconnect();
+    };
+  }, [d]), o.useEffect(() => {
+    const e = a.current;
+    if (!e)
+      return;
+    const n = et.current !== d;
+    if (n && (et.current = d, T(), e.scrollLeft = 0), k(a), tt.current || n) {
+      tt.current = !1;
+      const r = requestAnimationFrame(() => {
+        a.current && (V.current = a.current.clientWidth, N.current.updateNavBtnsState(a), N.current.scrollSelectedIntoView(
+          p.current,
+          !0,
+          !0
+        ));
+      });
+      return () => cancelAnimationFrame(r);
+    }
+    H(i, !0, !0);
+  }, [i, d]);
+  const kt = o.Children.count(l);
+  o.useEffect(() => {
+    k(a);
+  }, [kt]), o.useEffect(() => () => {
+    T();
+  }, [T]);
+  const Dt = o.useCallback(
+    (e, n) => {
+      S(e, n), n === p.current && N.current.scrollSelectedIntoView(n, !0, !0);
+    },
+    [S]
+  ), Y = o.useMemo(
+    () => it(() => {
+      N.current.updateNavBtnsState(a);
+    }),
+    []
+  );
+  o.useEffect(() => () => {
+    Y.clear();
+  }, [Y]);
+  const G = (e, n = F) => {
+    const { tabsContainerRects: r } = A(p.current);
+    if (!r)
+      return;
+    const s = W.current[p.current] || W.current.find(Boolean), c = (s == null ? void 0 : s.clientWidth) || 120;
+    R(
+      r[y] + c * (Number(n) || 3),
+      Z
+    );
+  }, J = (e, n = F) => {
+    const { tabsContainerRects: r } = A(p.current);
+    if (!r)
+      return;
+    const s = W.current[p.current] || W.current.find(Boolean), c = (s == null ? void 0 : s.clientWidth) || 120;
+    R(
+      r[y] - c * (Number(n) || 3),
+      Z
+    );
+  }, Et = (e) => {
+    const n = a.current, r = Pt(n).activeElement;
+    if ((r == null ? void 0 : r.getAttribute("role")) !== "tab")
+      return;
+    let c = "ArrowLeft", h = "ArrowRight";
+    switch (d && (c = "ArrowRight", h = "ArrowLeft"), e.key) {
+      case c:
+        e.preventDefault(), j(n, r, dt);
         break;
-      case T:
-        a.preventDefault(), te(r, d, we);
+      case h:
+        e.preventDefault(), j(n, r, ut);
         break;
       case "Home":
-        a.preventDefault(), te(r, null, we);
+        e.preventDefault(), j(n, null, ut);
         break;
       case "End":
-        a.preventDefault(), te(r, null, Ee);
+        e.preventDefault(), j(n, null, dt);
         break;
     }
-  }, Q = () => {
-    i(0);
-  }, me = () => {
-    const { tabsContainerRects: a } = e(), { scrollWidth: r } = a;
-    i((_ ? -1 : 1) * r);
+  }, nt = () => {
+    R(0);
+  }, rt = () => {
+    const { tabsContainerRects: e } = A(p.current);
+    if (!e)
+      return;
+    const { scrollWidth: n } = e;
+    R((d ? -1 : 1) * n);
   };
-  w.useImperativeHandle(
-    H,
+  o.useImperativeHandle(
+    Rt,
     () => ({
-      onLeftNavBtnClick: S,
-      onRightNavBtnClick: b,
-      goToStart: Q,
-      goToEnd: me
+      onLeftNavBtnClick: J,
+      onRightNavBtnClick: G,
+      goToStart: nt,
+      goToEnd: rt
     }),
-    [S, b, Q, me]
+    [J, G, nt, rt]
   );
-  const _e = {
+  const ct = {
     "aria-hidden": "true",
-    hideNavBtnsOnMobile: x,
-    navBtnStyle: re,
-    navBtnContainerClassName: se,
-    navBtnAs: U
-  }, $ = (() => {
-    if (N)
+    hideNavBtnsOnMobile: w,
+    navBtnStyle: mt,
+    navBtnContainerClassName: _t,
+    navBtnAs: Ct
+  }, D = (() => {
+    if (B)
       return null;
-    let a = {};
-    return !P.start && !P.end ? a = {
+    let e = {};
+    return !L.start && !L.end ? e = {
       end: null,
       start: null
-    } : (a[_ ? "end" : "start"] = /* @__PURE__ */ p.jsx(
-      pe,
+    } : (e[d ? "end" : "start"] = /* @__PURE__ */ b(
+      at,
       {
-        disabled: !P[_ ? "end" : "start"],
-        onClick: S,
-        ref: V,
-        className: `${oe} ${X}`.trim(),
-        ..._e,
-        children: z
+        disabled: !L[d ? "end" : "start"],
+        onClick: J,
+        ref: St,
+        className: `${vt} ${X}`.trim(),
+        ...ct,
+        children: Wt
       }
-    ), a[_ ? "start" : "end"] = /* @__PURE__ */ p.jsx(
-      pe,
+    ), e[d ? "start" : "end"] = /* @__PURE__ */ b(
+      at,
       {
-        disabled: !P[_ ? "start" : "end"],
-        onClick: b,
-        ref: ie,
-        className: `${ae} ${X}`.trim(),
-        ..._e,
-        children: fe
+        disabled: !L[d ? "start" : "end"],
+        onClick: G,
+        ref: Nt,
+        className: `${pt} ${X}`.trim(),
+        ...ct,
+        children: Bt
       }
-    ), a);
+    ), e);
   })();
-  return /* @__PURE__ */ p.jsxs(
+  return /* @__PURE__ */ Q(
     "div",
     {
-      className: `rts___tabs___container ${le}`.trim(),
-      style: ne,
+      className: `rts___tabs___container ${wt}`.trim(),
+      style: bt,
       children: [
-        $ == null ? void 0 : $.start,
-        /* @__PURE__ */ p.jsx(
+        D == null ? void 0 : D.start,
+        /* @__PURE__ */ b(
           "div",
           {
-            ref: (a) => {
-              v.current = a, g && (g.current = a);
+            ref: (e) => {
+              a.current = e, $ && ($.current = e);
             },
             role: "tablist",
             "aria-label": "tabs",
-            onKeyDown: q,
-            onScroll: L,
-            style: M,
-            className: `rts___tabs ${ue ? "" : "hide___rts___tabs___scroll"} ${ce}`.trim(),
-            children: /* @__PURE__ */ p.jsx(w.Fragment, { children: w.Children.map(c, (a, r) => {
-              if (!w.isValidElement(a))
+            onKeyDown: Et,
+            onScroll: Y,
+            onTouchStart: T,
+            onWheel: T,
+            style: ht,
+            className: `rts___tabs ${yt ? "" : "hide___rts___tabs___scroll"} ${gt}`.trim(),
+            children: /* @__PURE__ */ b(o.Fragment, { children: o.Children.map(l, (e, n) => {
+              if (!o.isValidElement(e))
                 return null;
-              const d = r === o;
-              return w.cloneElement(a, {
-                ref: (l) => {
-                  O.current[r] = l, Y && (Y.current[r] = l);
+              const r = n === i;
+              return o.cloneElement(e, {
+                ref: (s) => {
+                  W.current[n] = s, C && (Array.isArray(C.current) || (C.current = []), C.current[n] = s);
                 },
-                onClick: (l) => {
-                  D(l, r);
+                onClick: (s) => {
+                  Dt(s, n), typeof e.props.onClick == "function" && e.props.onClick(s);
                 },
-                "data-index": r,
+                "data-index": n,
                 role: "tab",
-                "aria-selected": d ? "true" : "false",
-                tabIndex: d ? "0" : "-1",
-                selected: d,
-                className: `rts___tab rts___btn ${a.props.className || ""}`.trim()
+                "aria-selected": r ? "true" : "false",
+                tabIndex: r ? "0" : "-1",
+                selected: r,
+                className: `rts___tab rts___btn ${e.props.className || ""}`.trim()
               });
             }) })
           }
         ),
-        $ == null ? void 0 : $.end
+        D == null ? void 0 : D.end
       ]
     }
   );
-}, We = w.forwardRef(
-  ({ className: t = "", selected: c, style: o, tabAs: u = "button", ...s }, m) => {
-    const _ = u, E = {
+}, Gt = o.forwardRef(
+  ({ className: t = "", selected: l, style: i, tabAs: f = "button", ...u }, v) => {
+    const d = f, _ = {
       type: "button"
-    }, R = `${t} ${c ? "rts___tab___selected" : ""}`.trim();
-    return /* @__PURE__ */ p.jsx(
-      _,
+    }, g = `${t} ${l ? "rts___tab___selected" : ""}`.trim();
+    return /* @__PURE__ */ b(
+      d,
       {
-        ...s,
-        className: R,
-        ref: m,
-        style: { ...o || {} },
-        ...u === "button" ? E : {},
-        children: s.children
+        ...u,
+        className: g,
+        ref: v,
+        style: { ...i || {} },
+        ...f === "button" ? _ : {},
+        children: u.children
       }
     );
   }
-), Ie = ({
+), Jt = ({
   activeTab: t,
-  index: c,
-  children: o,
-  className: u = "",
-  as: s = "div",
-  style: m
-}) => /* @__PURE__ */ p.jsx(p.Fragment, { children: t == c && w.createElement(
-  s,
+  index: l,
+  children: i,
+  className: f = "",
+  as: u = "div",
+  style: v
+}) => /* @__PURE__ */ b(Ft, { children: t == l && o.createElement(
+  u,
   {
-    className: u,
-    style: m
+    className: f,
+    style: v
   },
-  o
+  i
 ) });
 export {
-  We as Tab,
-  Ie as TabScreen,
-  Le as Tabs
+  Gt as Tab,
+  Jt as TabScreen,
+  Yt as Tabs
 };
 //# sourceMappingURL=react-tabs-scrollable.es.js.map

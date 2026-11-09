@@ -33,6 +33,9 @@
   display: flex;
   overflow: auto;
   padding: 10px 0;
+  flex: 1;
+  min-width: 0;
+  scroll-behavior: auto !important;
 }
 .rts___tabs.hide___rts___tabs___scroll {
   -ms-overflow-style: none; /* IE and Edge */

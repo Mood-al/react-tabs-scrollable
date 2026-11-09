@@ -2,7 +2,10 @@
 import React from "react";
 import animate from "../../utils/animate";
 import { debounce } from "../../utils/debounce";
-import { getNormalizedScrollLeft } from "../../utils/getNormalizedScrollLeft";
+import {
+  detectScrollType,
+  getNormalizedScrollLeft,
+} from "../../utils/getNormalizedScrollLeft";
 import ownerDocument from "../../utils/ownerDocument";
 import NavBtn from "../NavBtns";
 import LeftArrowIcon from "../NavBtns/LeftNavBtnIcon";
@@ -106,7 +109,6 @@ const moveFocus = (list: any, currentFocus: any, traversalFunction: any) => {
   }
 };
 
-let isAnimationActive = false;
 const start = "left";
 const end = "right";
 const scrollLeft = "scrollLeft";
@@ -147,21 +149,47 @@ const Tabs: React.FC<TabsProps> = (props) => {
     getTabsBoundingClientRects = () => null,
   } = props;
 
+  const effectiveSelectedDuration =
+    props.selectedAnimationDuration !== undefined
+      ? Number(props.selectedAnimationDuration)
+      : Number(animationDuration);
+  const effectiveNavBtnDuration =
+    props.navBtnCLickAnimationDuration !== undefined
+      ? Number(props.navBtnCLickAnimationDuration)
+      : Number(animationDuration);
+
   const _tabRef = React.useRef<any>([]);
   const _tabsContainerRef = React.useRef<any>(null);
+  const cancelScrollAnimRef = React.useRef<(() => void) | null>(null);
+  const isAnimatingRef = React.useRef<boolean>(false);
+  const activeTabRef = React.useRef<number>(activeTab);
+  activeTabRef.current = activeTab;
+  const isFirstMountRef = React.useRef<boolean>(true);
+  const prevIsRTLRef = React.useRef<boolean>(isRTL);
+  const prevWidthRef = React.useRef<number>(0);
+
   const [navBtnDisplay, setNavBtnDisplay] = React.useState({
     start: false,
     end: false,
   });
-  const getTabsRects = (index: number = activeTab): any => {
+
+  const stopAnimation = React.useCallback(() => {
+    if (cancelScrollAnimRef.current) {
+      cancelScrollAnimRef.current();
+      cancelScrollAnimRef.current = null;
+    }
+    isAnimatingRef.current = false;
+  }, []);
+
+  const getTabsRects = (index: number = activeTabRef.current): any => {
     const tabsContainerEl = _tabsContainerRef?.current;
     const selectedTabEl = _tabRef.current?.[index];
 
     let tabsContainerRects;
     let tabRects;
-    if (!activeTab && activeTab !== 0) {
+    if (index === undefined || index === null) {
       console.error("react-tabs-scrollable : You have to add activeTab prop");
-      return;
+      return {};
     }
     if (tabsContainerEl) {
       const rect = tabsContainerEl.getBoundingClientRect();
@@ -184,110 +212,23 @@ const Tabs: React.FC<TabsProps> = (props) => {
     return { tabsContainerRects, tabRects };
   };
 
-  const scrollSelectedIntoView = (
-    index: number = activeTab,
-    animation: boolean = true,
-    isClicked?: boolean
-  ) => {
-    if (!_tabsContainerRef.current) {
-      return;
+  const clampScrollTarget = (rawTarget: number) => {
+    const el = _tabsContainerRef.current;
+    if (!el || !Number.isFinite(rawTarget)) return 0;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    if (!isRTL) {
+      return Math.max(0, Math.min(maxScroll, rawTarget));
     }
-
-    const { tabsContainerRects, tabRects } = getTabsRects(index);
-
-    const centerPointOfTabs =
-      tabsContainerRects.clientWidth / 2 - tabRects?.width / 2;
-
-    if (!tabsContainerRects || !tabRects) {
-      return;
+    const rtlType = detectScrollType();
+    if (rtlType === "negative") {
+      return Math.max(-maxScroll, Math.min(0, rawTarget));
     }
-
-    // TODO find a better way to handle modes and use Switch to handle conditions!!
-    const centerOfViewValue =
-      mode === "scrollSelectedToCenter" ||
-      mode === "scrollSelectedToCenterFromView"
-        ? tabsContainerRects.clientWidth / 2 - tabRects?.width / 2
-        : 0;
-    const endOfViewValue =
-      mode === "scrollSelectedToEnd"
-        ? tabsContainerRects.clientWidth - tabRects?.width
-        : 0;
-    const additionalScrollValue = centerOfViewValue || endOfViewValue;
-    if (tabRects[start] < tabsContainerRects[start]) {
-      // left side of button is out of view
-      const nextScrollStart =
-        tabsContainerRects[scrollLeft] +
-        (tabRects[start] - tabsContainerRects[start]) -
-        additionalScrollValue;
-      scroll(
-        nextScrollStart,
-        animationDuration || selectedAnimationDuration,
-        animation
-      );
-    } else if (tabRects[end] > tabsContainerRects[end]) {
-      // right side of button is out of view
-      const nextScrollStart =
-        tabsContainerRects[scrollLeft] +
-        (tabRects[end] - tabsContainerRects[end]) +
-        additionalScrollValue;
-
-      scroll(
-        nextScrollStart,
-        selectedAnimationDuration || animationDuration,
-        animation
-      );
-    }
-    if (
-      centerPointOfTabs > tabRects[start] &&
-      isClicked &&
-      mode === "scrollSelectedToCenterFromView"
-    ) {
-      isClicked = false;
-      const nextScrollStart =
-        tabsContainerRects[scrollLeft] +
-        (tabRects[start] - tabsContainerRects[start]) -
-        additionalScrollValue;
-      scroll(
-        nextScrollStart,
-        animationDuration || selectedAnimationDuration,
-        animation
-      );
-    } else if (
-      centerPointOfTabs < tabRects[start] &&
-      isClicked &&
-      mode === "scrollSelectedToCenterFromView"
-    ) {
-      isClicked = false;
-      const nextScrollStart =
-        tabsContainerRects[scrollLeft] +
-        (tabRects[end] - tabsContainerRects[end]) +
-        additionalScrollValue;
-
-      scroll(
-        nextScrollStart,
-        selectedAnimationDuration || animationDuration,
-        animation
-      );
-    }
-  };
-
-  const scroll = (
-    scrollValue: number,
-    duration: number = 300,
-    animation: boolean = true
-  ) => {
-    if (animation) {
-      animate(scrollLeft, _tabsContainerRef.current, scrollValue, {
-        duration: duration,
-      });
-    } else {
-      _tabsContainerRef.current.scrollLeft = scrollValue;
-    }
+    return Math.max(0, Math.min(maxScroll, rawTarget));
   };
 
   const updateNavBtnsState = (__tabsContainerRef = _tabsContainerRef) => {
     if (!__tabsContainerRef.current) return;
-    const scrollLeft = isRTL
+    const normalizedScrollLeft = isRTL
       ? getNormalizedScrollLeft(
           __tabsContainerRef.current,
           isRTL ? "rtl" : "ltr"
@@ -297,71 +238,251 @@ const Tabs: React.FC<TabsProps> = (props) => {
     const scrollWidth = __tabsContainerRef.current.scrollWidth;
     const clientWidth = __tabsContainerRef.current.clientWidth;
 
-    const showStartScroll = Math.floor(scrollLeft) > 1;
-    const showEndScroll = Math.ceil(scrollLeft) < scrollWidth - clientWidth - 1;
+    const showStartScroll = Math.floor(normalizedScrollLeft) > 1;
+    const showEndScroll =
+      Math.ceil(normalizedScrollLeft) < scrollWidth - clientWidth - 1;
 
-    setNavBtnDisplay({
-      start: isRTL ? showEndScroll : showStartScroll,
-      end: isRTL ? showStartScroll : showEndScroll,
+    const nextStart = isRTL ? showEndScroll : showStartScroll;
+    const nextEnd = isRTL ? showStartScroll : showEndScroll;
+
+    setNavBtnDisplay((prev) => {
+      if (prev.start === nextStart && prev.end === nextEnd) {
+        return prev;
+      }
+      return {
+        start: nextStart,
+        end: nextEnd,
+      };
     });
     didReachStart(!showStartScroll);
     didReachEnd(!showEndScroll);
   };
 
-  React.useEffect(() => {
-    // Reset stale scroll position — the old scrollLeft value is meaningless
-    // after a direction change because the coordinate system flipped.
-    if (_tabsContainerRef.current) {
-      _tabsContainerRef.current.scrollLeft = 0;
+  const scroll = (
+    scrollValue: number,
+    duration: number = 300,
+    animation: boolean = true
+  ) => {
+    const container = _tabsContainerRef.current;
+    if (!container) return;
+
+    const target = clampScrollTarget(scrollValue);
+    stopAnimation();
+
+    const currentScrollLeft = container[scrollLeft];
+    if (
+      !animation ||
+      duration <= 0 ||
+      Math.abs(currentScrollLeft - target) < 1
+    ) {
+      container[scrollLeft] = target;
+      updateNavBtnsState(_tabsContainerRef);
+      return;
     }
 
+    isAnimatingRef.current = true;
+    const cancel = animate(
+      scrollLeft,
+      container,
+      target,
+      { duration },
+      () => {
+        if (cancelScrollAnimRef.current === cancel) {
+          cancelScrollAnimRef.current = null;
+        }
+        isAnimatingRef.current = false;
+        updateNavBtnsState(_tabsContainerRef);
+      }
+    );
+    if (isAnimatingRef.current) {
+      cancelScrollAnimRef.current = cancel;
+    }
+  };
+
+  const scrollSelectedIntoView = (
+    index: number = activeTabRef.current,
+    animation: boolean = true,
+    isClicked?: boolean
+  ) => {
+    const tabsContainerEl = _tabsContainerRef.current;
+    if (!tabsContainerEl) {
+      return;
+    }
+
+    const { tabsContainerRects, tabRects } = getTabsRects(index);
+    if (!tabsContainerRects || !tabRects) {
+      return;
+    }
+
+    // Account for CSS transform: scale(...) on an ancestor container
+    const unscaledWidth =
+      tabsContainerEl.offsetWidth || tabsContainerRects.clientWidth;
+    const scale =
+      unscaledWidth > 0 && tabsContainerRects.width > 0
+        ? tabsContainerRects.width / unscaledWidth
+        : 1;
+
+    const tabWidthUnscaled = tabRects.width / scale;
+    const tabOffsetLeft =
+      (tabRects[start] - tabsContainerRects[start]) / scale;
+    const tabOffsetRight =
+      (tabRects[end] - tabsContainerRects[end]) / scale;
+
+    const centerOffset =
+      tabsContainerRects.clientWidth / 2 - tabWidthUnscaled / 2;
+    const endOffset = tabsContainerRects.clientWidth - tabWidthUnscaled;
+
+    const additionalScrollValue =
+      mode === "scrollSelectedToCenter" ||
+      mode === "scrollSelectedToCenterFromView"
+        ? centerOffset
+        : mode === "scrollSelectedToEnd"
+        ? endOffset
+        : 0;
+
+    if (mode === "scrollSelectedToCenterFromView" && isClicked) {
+      isClicked = false;
+      // Universal centering formula: works for left-clipped, right-clipped, in-view, LTR, and RTL
+      const nextScrollStart =
+        tabsContainerRects[scrollLeft] + tabOffsetLeft - centerOffset;
+      scroll(nextScrollStart, effectiveSelectedDuration, animation);
+    } else if (tabRects[start] < tabsContainerRects[start]) {
+      // left side of button is out of view
+      const nextScrollStart =
+        tabsContainerRects[scrollLeft] +
+        tabOffsetLeft -
+        additionalScrollValue;
+      scroll(nextScrollStart, effectiveSelectedDuration, animation);
+    } else if (tabRects[end] > tabsContainerRects[end]) {
+      // right side of button is out of view
+      const nextScrollStart =
+        tabsContainerRects[scrollLeft] +
+        tabOffsetRight +
+        additionalScrollValue;
+      scroll(nextScrollStart, effectiveSelectedDuration, animation);
+    }
+  };
+
+  const latestFnsRef = React.useRef({
+    getTabsRects,
+    updateNavBtnsState,
+    scrollSelectedIntoView,
+  });
+  latestFnsRef.current = {
+    getTabsRects,
+    updateNavBtnsState,
+    scrollSelectedIntoView,
+  };
+
+  const hasNavBtns = Boolean(navBtnDisplay.start || navBtnDisplay.end);
+  React.useEffect(() => {
+    if (_tabsContainerRef.current) {
+      prevWidthRef.current = _tabsContainerRef.current.clientWidth;
+    }
+  }, [hasNavBtns, hideNavBtns]);
+
+  React.useEffect(() => {
+    const container = _tabsContainerRef.current;
+    if (!container) return;
+
+    prevWidthRef.current = container.clientWidth;
+
     const handleResize = debounce(() => {
-      getTabsRects();
-      updateNavBtnsState(_tabsContainerRef);
-      scrollSelectedIntoView();
-    });
+      const el = _tabsContainerRef.current;
+      if (!el) return;
+      const currentWidth = el.clientWidth;
+      latestFnsRef.current.getTabsRects(activeTabRef.current);
+      latestFnsRef.current.updateNavBtnsState(_tabsContainerRef);
+
+      // Only re-center if the container width actually changed significantly (e.g. window resize / orientation change)
+      if (Math.abs(currentWidth - prevWidthRef.current) > 20) {
+        prevWidthRef.current = currentWidth;
+        if (!isAnimatingRef.current) {
+          latestFnsRef.current.scrollSelectedIntoView(
+            activeTabRef.current,
+            true,
+            true
+          );
+        }
+      }
+    }, 166);
 
     let resizeObserver: ResizeObserver | null = null;
     if (typeof ResizeObserver !== "undefined") {
-      resizeObserver = new ResizeObserver((entries) => {
+      resizeObserver = new ResizeObserver(() => {
         handleResize();
       });
-      resizeObserver.observe(_tabsContainerRef.current);
+      resizeObserver.observe(container);
     }
 
-    // Immediately recalculate scroll state for the new direction.
-    // rAF ensures the DOM dir attribute has been applied before we read geometry.
-    const rafId = requestAnimationFrame(() => {
-      if (_tabsContainerRef.current) {
-        updateNavBtnsState(_tabsContainerRef);
-        scrollSelectedIntoView(activeTab, true, true);
-      }
-    });
-
-    // Cleanup: disconnect the observer and cancel the pending rAF.
     return () => {
-      resizeObserver?.disconnect();
-      cancelAnimationFrame(rafId);
+      handleResize.clear();
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+      }
     };
   }, [isRTL]);
 
   React.useEffect(() => {
+    const container = _tabsContainerRef.current;
+    if (!container) return;
+
+    const isRTLChanged = prevIsRTLRef.current !== isRTL;
+    if (isRTLChanged) {
+      prevIsRTLRef.current = isRTL;
+      stopAnimation();
+      container.scrollLeft = 0;
+    }
+
+    updateNavBtnsState(_tabsContainerRef);
+
+    if (isFirstMountRef.current || isRTLChanged) {
+      isFirstMountRef.current = false;
+      // Wait 1 rAF on initial mount or direction switch so tab widths/fonts/dir are measured accurately, then scroll once
+      const rafId = requestAnimationFrame(() => {
+        if (_tabsContainerRef.current) {
+          prevWidthRef.current = _tabsContainerRef.current.clientWidth;
+          latestFnsRef.current.updateNavBtnsState(_tabsContainerRef);
+          latestFnsRef.current.scrollSelectedIntoView(
+            activeTabRef.current,
+            true,
+            true
+          );
+        }
+      });
+      return () => cancelAnimationFrame(rafId);
+    }
+
     scrollSelectedIntoView(activeTab, true, true);
   }, [activeTab, isRTL]);
+
+  const childrenCount = React.Children.count(children);
+  React.useEffect(() => {
+    updateNavBtnsState(_tabsContainerRef);
+  }, [childrenCount]);
+
+  React.useEffect(() => {
+    return () => {
+      stopAnimation();
+    };
+  }, [stopAnimation]);
 
   const onNativeTabClick = React.useCallback(
     (e: React.BaseSyntheticEvent, index: number) => {
       onTabClick(e, index);
+      if (index === activeTabRef.current) {
+        latestFnsRef.current.scrollSelectedIntoView(index, true, true);
+      }
     },
-    []
+    [onTabClick]
   );
 
   const handleTabsScroll = React.useMemo(
     () =>
       debounce(() => {
-        updateNavBtnsState(_tabsContainerRef);
+        latestFnsRef.current.updateNavBtnsState(_tabsContainerRef);
       }),
-    [updateNavBtnsState]
+    []
   );
   React.useEffect(() => {
     return () => {
@@ -373,24 +494,34 @@ const Tabs: React.FC<TabsProps> = (props) => {
     e?: undefined,
     _tabsScrollAmount = tabsScrollAmount
   ) => {
-    const { tabsContainerRects } = getTabsRects();
+    const { tabsContainerRects } = getTabsRects(activeTabRef.current);
+    if (!tabsContainerRects) return;
+    const activeTabEl =
+      _tabRef.current[activeTabRef.current] ||
+      _tabRef.current.find(Boolean);
+    const tabWidth = activeTabEl?.clientWidth || 120;
 
     scroll(
       tabsContainerRects[scrollLeft] +
-        _tabRef.current[activeTab]?.clientWidth * _tabsScrollAmount,
-      animationDuration || navBtnCLickAnimationDuration
+        tabWidth * (Number(_tabsScrollAmount) || 3),
+      effectiveNavBtnDuration
     );
   };
   const onLeftNavBtnClick = (
     e?: undefined,
     _tabsScrollAmount = tabsScrollAmount
   ) => {
-    const { tabsContainerRects } = getTabsRects();
+    const { tabsContainerRects } = getTabsRects(activeTabRef.current);
+    if (!tabsContainerRects) return;
+    const activeTabEl =
+      _tabRef.current[activeTabRef.current] ||
+      _tabRef.current.find(Boolean);
+    const tabWidth = activeTabEl?.clientWidth || 120;
 
     scroll(
       tabsContainerRects[scrollLeft] -
-        _tabRef.current[activeTab]?.clientWidth * _tabsScrollAmount,
-      animationDuration || navBtnCLickAnimationDuration
+        tabWidth * (Number(_tabsScrollAmount) || 3),
+      effectiveNavBtnDuration
     );
   };
 
@@ -443,7 +574,8 @@ const Tabs: React.FC<TabsProps> = (props) => {
     scroll(0);
   };
   const goToEnd = () => {
-    const { tabsContainerRects } = getTabsRects();
+    const { tabsContainerRects } = getTabsRects(activeTabRef.current);
+    if (!tabsContainerRects) return;
     const { scrollWidth } = tabsContainerRects;
     scroll((isRTL ? -1 : 1) * scrollWidth);
   };
@@ -523,6 +655,8 @@ const Tabs: React.FC<TabsProps> = (props) => {
         aria-label="tabs"
         onKeyDown={handleKeyDown}
         onScroll={handleTabsScroll}
+        onTouchStart={stopAnimation}
+        onWheel={stopAnimation}
         style={tabsContainerStyle}
         className={`rts___tabs ${
           !showTabsScroll ? "hide___rts___tabs___scroll" : ""
@@ -538,12 +672,18 @@ const Tabs: React.FC<TabsProps> = (props) => {
               ref: (ref: HTMLDivElement) => {
                 _tabRef.current[index] = ref;
                 if (tabRef) {
+                  if (!Array.isArray(tabRef.current)) {
+                    tabRef.current = [];
+                  }
                   tabRef.current[index] = ref;
                 }
               },
 
               onClick: (e: React.BaseSyntheticEvent) => {
                 onNativeTabClick(e, index);
+                if (typeof child.props.onClick === "function") {
+                  child.props.onClick(e);
+                }
               },
               ["data-index"]: index,
               role: "tab",
