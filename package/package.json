@@ -4,8 +4,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview",
-    "prepack": "json -f package.json -I -e \"delete this.devDependencies; delete this.dependencies\""
+    "preview": "vite preview"
   },
   "description": "a simple react scrollable tabs with a lot of additional features and with fully supporting of RTL mode",
   "author": "Mohamad Aliwi",
